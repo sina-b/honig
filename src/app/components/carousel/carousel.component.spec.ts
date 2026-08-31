@@ -1,4 +1,6 @@
-import { async, ComponentFixture, TestBed } from '@angular/core/testing';
+import { ComponentFixture, TestBed } from '@angular/core/testing';
+import { getApp, getApps, initializeApp, provideFirebaseApp } from '@angular/fire/app';
+import { getFirestore, provideFirestore } from '@angular/fire/firestore';
 
 import { CarouselComponent } from './carousel.component';
 
@@ -6,12 +8,17 @@ describe('CarouselComponent', () => {
   let component: CarouselComponent;
   let fixture: ComponentFixture<CarouselComponent>;
 
-  beforeEach(async(() => {
-    TestBed.configureTestingModule({
-      declarations: [ CarouselComponent ]
+  beforeEach(async () => {
+    await TestBed.configureTestingModule({
+      imports: [ CarouselComponent ],
+      providers: [
+        provideFirebaseApp(() => (getApps().length ? getApp() : initializeApp({ apiKey: 'test', projectId: 'test' }))),
+        provideFirestore(() => getFirestore())
+      ]
     })
     .compileComponents();
-  }));
+  });
+
 
   beforeEach(() => {
     fixture = TestBed.createComponent(CarouselComponent);

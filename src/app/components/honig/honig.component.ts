@@ -1,15 +1,9 @@
-import { Component, OnInit } from '@angular/core';
+import { Component } from '@angular/core';
 
 @Component({
   selector: 'app-honig',
   templateUrl: './honig.component.html',
   styleUrls: ['./honig.component.scss']
 })
-export class HonigComponent implements OnInit {
-
-  constructor() { }
-
-  ngOnInit(): void {
-  }
-
+export class HonigComponent {
 }

@@ -1,5 +1,5 @@
 import { Component, OnInit } from '@angular/core';
-import { ImageUrlService } from 'app/services/imageUrl.service';
+import { ImageUrlService } from '../../services/imageUrl.service';
 
 @Component({
   selector: 'app-produkte',

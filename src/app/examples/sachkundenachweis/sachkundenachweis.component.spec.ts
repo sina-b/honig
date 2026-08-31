@@ -1,4 +1,4 @@
-import { async, ComponentFixture, TestBed } from '@angular/core/testing';
+import { ComponentFixture, TestBed } from '@angular/core/testing';
 
 import { SachkundenachweisComponent } from './sachkundenachweis.component';
 
@@ -6,12 +6,12 @@ describe('SachkundenachweisComponent', () => {
   let component: SachkundenachweisComponent;
   let fixture: ComponentFixture<SachkundenachweisComponent>;
 
-  beforeEach(async(() => {
-    TestBed.configureTestingModule({
-      declarations: [ SachkundenachweisComponent ]
+  beforeEach(async () => {
+    await TestBed.configureTestingModule({
+      imports: [ SachkundenachweisComponent ]
     })
     .compileComponents();
-  }));
+  });
 
   beforeEach(() => {
     fixture = TestBed.createComponent(SachkundenachweisComponent);

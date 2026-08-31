@@ -1,5 +1,5 @@
 import { Injectable } from '@angular/core';
-import { AngularFireStorage } from '@angular/fire/storage';
+import { getDownloadURL, ref, Storage } from '@angular/fire/storage';
 
 @Injectable({
   providedIn: 'root'
@@ -7,18 +7,18 @@ import { AngularFireStorage } from '@angular/fire/storage';
 export class ImageUrlService {
 
   constructor(
-    public storage: AngularFireStorage
+    public storage: Storage
   ) { }
 
  getImageUrl(filename): Promise<string> {
-    var storageRef = this.storage.ref(`assets/img/${filename}.jpg`);
-    return storageRef.getDownloadURL().toPromise()
+    const storageRef = ref(this.storage, `assets/img/${filename}.jpg`);
+    return getDownloadURL(storageRef)
       .then(function(url: string) {
         return url
       })
       .catch(function(error) {
       return error
-      } 
+      }
     );
   }
 }

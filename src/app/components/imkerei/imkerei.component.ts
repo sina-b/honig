@@ -1,5 +1,5 @@
 import { Component, OnInit } from '@angular/core';
-import { ImageUrlService } from 'app/services/imageUrl.service';
+import { ImageUrlService } from '../../services/imageUrl.service';
 
 @Component({
   selector: 'app-imkerei',
@@ -12,8 +12,7 @@ import { ImageUrlService } from 'app/services/imageUrl.service';
 export class ImkereiComponent implements OnInit {
     simpleSlider = 40;
     doubleSlider = [20, 60];
-    state_default: boolean = true;
-    focus: any;
+    state_default = true;
 
     constructor(
       private imageUrlService: ImageUrlService

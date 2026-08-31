@@ -1,10 +1,12 @@
 import { Component, OnInit } from '@angular/core';
-import {  NgbModal, NgbActiveModal } from '@ng-bootstrap/ng-bootstrap';
-import { NgForm } from "@angular/forms";
-import { AngularFirestore } from '@angular/fire/firestore';
+import { CommonModule } from '@angular/common';
+import { FormsModule, NgForm } from '@angular/forms';
+import { NgbModal, NgbActiveModal } from '@ng-bootstrap/ng-bootstrap';
+import { addDoc, collection, Firestore } from '@angular/fire/firestore';
 
 @Component({
     selector: 'app-modal-content',
+    imports: [CommonModule, FormsModule],
     templateUrl: './modal.component.html',
     styleUrls: ['./order.component.scss']
 })
@@ -13,20 +15,20 @@ export class NgbdModalContent implements OnInit {
 
     constructor(
         public activeModal: NgbActiveModal,
-        public firestore: AngularFirestore
+        public firestore: Firestore
         ) {
         }
-    
+
     ngOnInit(): void {
         document.querySelector('.btn-content').innerHTML = 'Senden';
     }
 
     onSubmit(f: NgForm) {
-        let regexp = new RegExp('[a-zA-Z0-9_\\.\\+-]+@[a-zA-Z0-9-]+\\.[a-zA-Z0-9-\\.]+')
-        let input_name = document.getElementById('input_name')
-        let input_email = document.getElementById('input_email')
-        let input_message = document.getElementById('input_message')
-        let btn_submit = <HTMLInputElement> document.getElementById('btn_submit')
+        const regexp = new RegExp('[a-zA-Z0-9_\\.\\+-]+@[a-zA-Z0-9-]+\\.[a-zA-Z0-9-\\.]+')
+        const input_name = document.getElementById('input_name')
+        const input_email = document.getElementById('input_email')
+        const input_message = document.getElementById('input_message')
+        const btn_submit = document.getElementById('btn_submit') as HTMLInputElement
 
         const input = f.value
 
@@ -43,7 +45,7 @@ export class NgbdModalContent implements OnInit {
                     input_email.classList.remove('has-danger');
                     f.form.disable()
 
-                    this.firestore.collection("mail").add({
+                    addDoc(collection(this.firestore, 'mail'), {
                         to: ["brandstetter.sina@gmail.com"],
                         message: {
                             subject: "Neue Bestellung",

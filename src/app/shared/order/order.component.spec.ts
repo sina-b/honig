@@ -1,20 +1,27 @@
-import { async, ComponentFixture, TestBed } from '@angular/core/testing';
+import { ComponentFixture, TestBed } from '@angular/core/testing';
+import { getApp, getApps, initializeApp, provideFirebaseApp } from '@angular/fire/app';
+import { getFirestore, provideFirestore } from '@angular/fire/firestore';
 
-import { OrderComponent } from './order.component';
+import { NgbdModalComponent } from './order.component';
 
-describe('OrderComponent', () => {
-  let component: OrderComponent;
-  let fixture: ComponentFixture<OrderComponent>;
+describe('NgbdModalComponent', () => {
+  let component: NgbdModalComponent;
+  let fixture: ComponentFixture<NgbdModalComponent>;
 
-  beforeEach(async(() => {
-    TestBed.configureTestingModule({
-      declarations: [ OrderComponent ]
+  beforeEach(async () => {
+    await TestBed.configureTestingModule({
+      imports: [ NgbdModalComponent ],
+      providers: [
+        provideFirebaseApp(() => (getApps().length ? getApp() : initializeApp({ apiKey: 'test', projectId: 'test' }))),
+        provideFirestore(() => getFirestore())
+      ]
     })
     .compileComponents();
-  }));
+  });
+
 
   beforeEach(() => {
-    fixture = TestBed.createComponent(OrderComponent);
+    fixture = TestBed.createComponent(NgbdModalComponent);
     component = fixture.componentInstance;
     fixture.detectChanges();
   });

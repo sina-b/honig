@@ -1,18 +1,20 @@
 import { Component, OnInit, Renderer2 } from '@angular/core';
 import { NgbDateStruct } from '@ng-bootstrap/ng-bootstrap';
-import { ImageUrlService } from 'app/services/imageUrl.service';
+
+import { ImkereiComponent } from './imkerei/imkerei.component';
+import { ProdukteComponent } from './produkte/produkte.component';
+import { CarouselComponent } from './carousel/carousel.component';
+import { HonigComponent } from './honig/honig.component';
 
 @Component({
     selector: 'app-components',
+    imports: [ImkereiComponent, ProdukteComponent, CarouselComponent, HonigComponent],
     templateUrl: './components.component.html',
     styles: [`
     ngb-progressbar {
         margin-top: 5rem;
     }
-    `],
-    providers: [
-        ImageUrlService
-    ]
+    `]
 })
 
 export class ComponentsComponent implements OnInit {
@@ -23,9 +25,8 @@ export class ComponentsComponent implements OnInit {
     focus2;
     date: {year: number, month: number};
     model: NgbDateStruct;
-    constructor( 
-        private renderer : Renderer2,
-        private imageUrlService: ImageUrlService) {}
+    constructor(
+        private renderer : Renderer2) {}
 
     isWeekend(date: NgbDateStruct) {
         const d = new Date(date.year, date.month - 1, date.day);
@@ -37,14 +38,13 @@ export class ComponentsComponent implements OnInit {
     }
 
     ngOnInit() {
-        let input_group_focus = document.getElementsByClassName('form-control');
-        let input_group = document.getElementsByClassName('input-group');
-        for (let i = 0; i < input_group.length; i++) {
-            input_group[i].children[0].addEventListener('focus', function (){
-                input_group[i].classList.add('input-group-focus');
+        const input_group = document.getElementsByClassName('input-group');
+        for (const group of Array.from(input_group)) {
+            group.children[0].addEventListener('focus', function (){
+                group.classList.add('input-group-focus');
             });
-            input_group[i].children[0].addEventListener('blur', function (){
-                input_group[i].classList.remove('input-group-focus');
+            group.children[0].addEventListener('blur', function (){
+                group.classList.remove('input-group-focus');
             });
         }
     }
