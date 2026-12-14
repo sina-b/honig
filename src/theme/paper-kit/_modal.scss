@@ -80,6 +80,14 @@
 .modal-backdrop.in {
     opacity: 0.25;
 }
+// ng-bootstrap 19's NgbModalBackdrop hardcodes its own z-index at 1055 (Bootstrap 5's scale),
+// but this theme is still on Bootstrap 4.6.2, whose .modal class only provides z-index: 1050.
+// That put the backdrop above the modal window on every open: the dialog stayed visible
+// through the semi-transparent backdrop, but the backdrop intercepted every click meant for
+// it. Force the window above the backdrop explicitly.
+.modal {
+    z-index: 1060;
+}
 .modal-register .modal-footer{
     text-align: center;
     margin-bottom: 25px;

@@ -2,7 +2,7 @@
   "targets": {
     "honig-143a7": {
       "hosting": {
-        "pk2-angular": [
+        "honig": [
           "honig-143a7"
         ]
       }
