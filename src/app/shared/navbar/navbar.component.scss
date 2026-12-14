@@ -1,0 +1,15 @@
+// Only the toggler/brand positioning lives here. The .navbar-collapse panel itself (and its
+// .nav-open reveal) live in the global theme stylesheet (paper-kit/_responsive.scss) instead of
+// here - see the comment there for why.
+@media (min-width: 991px) {
+    .navbar-translate {
+        display: flex;
+        align-items: center;
+        justify-content: flex-start;
+    }
+    .navbar-toggler {
+        display: inline-block;
+        order: -1;
+        margin-right: 15px;
+    }
+}

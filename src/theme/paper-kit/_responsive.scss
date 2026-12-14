@@ -533,6 +533,74 @@
     }
 }
 
+// Desktop off-canvas menu: same approach as the mobile block above (off-screen by default via
+// transform, revealed only by .nav-open, toggled on <html> by sidebarOpen()/sidebarClose() on
+// click - never on hover), but without the max-width gate. Kept global rather than scoped to
+// navbar.component.scss: Angular injects a component's own styles into <head> after the app
+// bootstraps, i.e. after this global stylesheet - at equal selector specificity the later rule
+// wins the cascade regardless of .nav-open, so a component-scoped "always hidden" declaration
+// here would permanently beat a component-scoped "revealed" one trying to override it.
+//
+// Scoped to #navbarToggler specifically, NOT the bare .navbar-collapse class: that class is also
+// used by several other, unrelated, always-empty "section-navbars" placeholder snippets vendored
+// in other components (Imkerei, Produkte, Honig...). A bare .navbar-collapse rule here turned
+// every one of them into its own full-height fixed sidebar too, and since they're empty, whichever
+// one happened to win the (identical) z-index tie painted over our real menu with a blank panel -
+// which is why the real menu's own content never visibly showed, no matter what was forced onto it.
+@media screen and (min-width: 991px){
+    #navbarToggler{
+        display: block;
+        position: fixed;
+        top: 0;
+        right: 0;
+        height: 100%;
+        width: 230px;
+        z-index: 1032;
+        background-color: #999;
+        border-left: 1px solid #ccc5b9;
+        padding-left: 40px;
+        padding-top: 15px;
+        overflow-y: auto;
+        @include transform-translate-x(230px);
+        @include transition (0.33s, cubic-bezier(0.685, 0.0473, 0.346, 1));
+
+        .nav-link,
+        .nav-link p {
+            // $dark-gray (used by the mobile version above) is actually a light grey and reads as
+            // close to invisible against this panel's near-white overlay - use a properly dark
+            // color here instead. Set directly on the <p> too: something gives it its own color
+            // that otherwise beats what it would simply inherit from its .nav-link parent.
+            color: $black-color !important;
+            text-transform: uppercase;
+            font-weight: 600;
+        }
+
+        .navbar-nav {
+            position: relative;
+            z-index: 2;
+        }
+
+        // $dark-gray nav-link text is nearly invisible straight against this panel's own #999
+        // background - mobile's version (above) gets its readable look from this same overlay,
+        // which paints over the flat grey with a lighter, barely-gradiented surface.
+        &::after {
+            content: "";
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-color: $bg-nude;
+            background-image: linear-gradient(to bottom, rgba(0, 0, 0, 0) 0%, rgba(112, 112, 112, 0) 60%, rgba(186, 186, 186, 0.15) 100%);
+            z-index: 1;
+        }
+    }
+    .nav-open #navbarToggler{
+        @include transform-translate-x(0px);
+    }
+}
+
+
 @media screen and (min-width:991px){
     .burger-menu{
         .navbar-collapse {
