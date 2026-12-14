@@ -30,6 +30,16 @@
                         <p class="d-lg-none">Produkte</p>
                     </a>
                 </li>
+                <li class="nav-item">
+                    <a (click)="sidebarToggle()" class="nav-link" rel="tooltip" title="Kursangebote" data-placement="bottom" href="/#/kursangebote">
+                        <p class="d-lg-none">Kursangebote</p>
+                    </a>
+                </li>
+                <li class="nav-item">
+                    <a (click)="sidebarToggle()" class="nav-link" rel="tooltip" title="Sachkundenachweis" data-placement="bottom" href="/#/sachkunde">
+                        <p class="d-lg-none">Sachkundenachweis</p>
+                    </a>
+                </li>
                 <li class="nav-item" *ngIf="isHome()">
                     <a (click)="sidebarToggle()" class="nav-link" rel="tooltip" title="Jahresverlauf" data-placement="bottom" href="#Jahresverlauf">
                         <p class="d-lg-none">Jahresverlauf</p>

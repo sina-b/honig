@@ -6,6 +6,9 @@
     "type": "git",
     "url": "https://github.com/sina-b/honig"
   },
+  "overrides": {
+    "websocket-driver": "^0.7.4"
+  },
   "scripts": {
     "ng": "ng",
     "start": "ng serve",
@@ -20,7 +23,7 @@
     "@angular/common": "9.0.6",
     "@angular/compiler": "9.0.6",
     "@angular/core": "9.0.6",
-    "@angular/fire": "^6.0.0",
+    "@angular/fire": "6.0.0",
     "@angular/forms": "9.0.6",
     "@angular/http": "7.2.16",
     "@angular/localize": "^9.0.6",
@@ -28,14 +31,12 @@
     "@angular/platform-browser-dynamic": "9.0.6",
     "@angular/router": "9.0.6",
     "@ng-bootstrap/ng-bootstrap": "6.0.0",
-    "angular-cli": "^1.0.0-beta.28.3",
     "bootstrap": "^4.4.1",
     "core-js": "3.6.4",
     "firebase": "^7.13.2",
     "firebase-admin": "^8.10.0",
     "jw-bootstrap-switch-ng2": "2.0.1",
     "ng2-nouislider": "1.7.12",
-    "node": "^14.0.0",
     "nouislider": "9.2.0",
     "popper.js": "1.14.4",
     "rxjs": "6.5.4",

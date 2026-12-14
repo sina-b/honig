@@ -5,6 +5,7 @@ import { NgbModule } from '@ng-bootstrap/ng-bootstrap';
 
 import { ImpressumComponent } from './impressum/impressum.component';
 import { SachkundenachweisComponent } from './sachkundenachweis/sachkundenachweis.component';
+import { KursangeboteComponent } from './kursangebote/kursangebote.component';
 
 @NgModule({
     imports: [
@@ -14,7 +15,8 @@ import { SachkundenachweisComponent } from './sachkundenachweis/sachkundenachwei
     ],
     declarations: [
         ImpressumComponent,
-        SachkundenachweisComponent
+        SachkundenachweisComponent,
+        KursangeboteComponent
     ]
 })
 export class ExamplesModule { }
