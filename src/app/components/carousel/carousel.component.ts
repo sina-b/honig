@@ -14,6 +14,7 @@ export class CarouselComponent implements OnInit {
     public firestore: Firestore
   ) { }
   pauseOnHover = true;
+  activeMonth = 0;
 
   assets_januar = []
   assets_februar = []
@@ -46,11 +47,16 @@ export class CarouselComponent implements OnInit {
     const buttons = document.getElementsByClassName('carousel-btn');
     const carousels = document.getElementsByClassName('page-carousel');
 
-    Array.from(buttons).forEach(function (button) {
-      button.addEventListener('click', function() {
+    Array.from(buttons).forEach((button) => {
+      button.addEventListener('click', () => {
         carousels[active].classList.add('ghost');
         active = Number(button.id);
         carousels[active].classList.remove('ghost');
+        // Only the active month's <ngb-carousel> is kept mounted (see *ngIf in the
+        // template). With all 12 always mounted, every one of them kept auto-advancing
+        // every 3s in the background even while hidden via CSS, piling up concurrent
+        // ngbRunTransition/layout work that could starve other UI (e.g. the order modal).
+        this.activeMonth = active;
         });
     });
   }

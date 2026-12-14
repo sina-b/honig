@@ -77,10 +77,10 @@
           "builder": "@angular/build:dev-server",
           "configurations": {
             "production": {
-              "buildTarget": "honig-new:build:production"
+              "buildTarget": "honig:build:production"
             },
             "development": {
-              "buildTarget": "honig-new:build:development"
+              "buildTarget": "honig:build:development"
             }
           },
           "defaultConfiguration": "development"

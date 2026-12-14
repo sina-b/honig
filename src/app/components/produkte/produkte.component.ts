@@ -14,8 +14,6 @@ export class ProdukteComponent implements OnInit {
 
   ngOnInit() {
     this.setImage('sommer_fluessig')
-    this.setImage('sommer_cremig')
-    this.setImage('fruehling_fluessig')
     this.setImage('fruehling_cremig')
   }
 

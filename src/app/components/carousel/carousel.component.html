@@ -30,7 +30,7 @@
                 <h5>
                     Imkerei im Januar
                 </h5>
-                <ngb-carousel #carousel [interval]="3000" [pauseOnHover]="pauseOnHover">
+                <ngb-carousel *ngIf="activeMonth === 0" #carousel [interval]="3000" [pauseOnHover]="pauseOnHover" [animation]="false">
                     <ng-template ngbSlide *ngFor="let asset of assets_januar; index as i">
                         <img [src]="asset[0]" alt="assets_januar[i][1]">
                         <div class="carousel-caption">
@@ -43,7 +43,7 @@
                 <h5>
                     Natur und Bienen im Februar
                 </h5>
-                <ngb-carousel #carousel [interval]="3000" [pauseOnHover]="pauseOnHover">
+                <ngb-carousel *ngIf="activeMonth === 1" #carousel [interval]="3000" [pauseOnHover]="pauseOnHover" [animation]="false">
                     <ng-template ngbSlide *ngFor="let asset of assets_februar; index as i">
                         <img [src]="asset[0]" alt="assets_februar[i][1]">
                         <div class="carousel-caption">
@@ -56,7 +56,7 @@
                 <h5>
                     Immer noch Winter im März
                 </h5>
-                <ngb-carousel #carousel [interval]="3000" [pauseOnHover]="pauseOnHover">
+                <ngb-carousel *ngIf="activeMonth === 2" #carousel [interval]="3000" [pauseOnHover]="pauseOnHover" [animation]="false">
                     <ng-template ngbSlide *ngFor="let asset of assets_maerz; index as i">
                         <img [src]="asset[0]" alt="assets_maerz[i][1]">
                         <div class="carousel-caption">
@@ -69,7 +69,7 @@
                 <h5>
                     Es wird Frühling
                 </h5>
-                <ngb-carousel #carousel [interval]="3000" [pauseOnHover]="pauseOnHover">
+                <ngb-carousel *ngIf="activeMonth === 3" #carousel [interval]="3000" [pauseOnHover]="pauseOnHover" [animation]="false">
                     <ng-template ngbSlide *ngFor="let asset of assets_april; index as i">
                         <img [src]="asset[0]" alt="assets_april[i][1]">
                         <div class="carousel-caption">
@@ -82,7 +82,7 @@
                 <h5>
                     Bienen und Natur im Mai
                 </h5>
-                <ngb-carousel #carousel [interval]="3000" [pauseOnHover]="pauseOnHover">
+                <ngb-carousel *ngIf="activeMonth === 4" #carousel [interval]="3000" [pauseOnHover]="pauseOnHover" [animation]="false">
                     <ng-template ngbSlide *ngFor="let asset of assets_mai; index as i">
                         <img [src]="asset[0]" alt="assets_mai[i][1]">
                         <div class="carousel-caption">
@@ -95,7 +95,7 @@
                 <h5>
                     Zeit der ersten Honigernte
                 </h5>
-                <ngb-carousel #carousel [interval]="3000" [pauseOnHover]="pauseOnHover">
+                <ngb-carousel *ngIf="activeMonth === 5" #carousel [interval]="3000" [pauseOnHover]="pauseOnHover" [animation]="false">
                     <ng-template ngbSlide *ngFor="let asset of assets_juni; index as i">
                         <img [src]="asset[0]" alt="assets_juni[i][1]">
                         <div class="carousel-caption">
@@ -108,7 +108,7 @@
                 <h5>
                     Es ist Sommer! Die Bienen haben sehr viel Honig gesammelt, jetzt kann zum zweiten mal der Honig ausgeschleudert werden
                 </h5>
-                <ngb-carousel #carousel [interval]="3000" [pauseOnHover]="pauseOnHover">
+                <ngb-carousel *ngIf="activeMonth === 6" #carousel [interval]="3000" [pauseOnHover]="pauseOnHover" [animation]="false">
                     <ng-template ngbSlide *ngFor="let asset of assets_juli; index as i">
                         <img [src]="asset[0]" alt="assets_juli[i][1]">
                         <div class="carousel-caption">
@@ -121,7 +121,7 @@
                 <h5>
                     Nach dem der Honig entnommen ist, müssen die Bienen jetzt gefüttert werden
                 </h5>
-                <ngb-carousel #carousel [interval]="3000" [pauseOnHover]="pauseOnHover">
+                <ngb-carousel *ngIf="activeMonth === 7" #carousel [interval]="3000" [pauseOnHover]="pauseOnHover" [animation]="false">
                     <ng-template ngbSlide *ngFor="let asset of assets_august; index as i">
                         <img [src]="asset[0]" alt="assets_august[i][1]">
                         <div class="carousel-caption">
@@ -134,7 +134,7 @@
                 <h5>
                     Der Honig muss in die Gläser
                 </h5>
-                <ngb-carousel #carousel [interval]="3000" [pauseOnHover]="pauseOnHover">
+                <ngb-carousel *ngIf="activeMonth === 8" #carousel [interval]="3000" [pauseOnHover]="pauseOnHover" [animation]="false">
                     <ng-template ngbSlide *ngFor="let asset of assets_september; index as i">
                         <img [src]="asset[0]" alt="assets_september[i][1]">
                         <div class="carousel-caption">
@@ -147,7 +147,7 @@
                 <h5>
                     Es wird langsam Herbst
                 </h5>
-                <ngb-carousel #carousel [interval]="3000" [pauseOnHover]="pauseOnHover">
+                <ngb-carousel *ngIf="activeMonth === 9" #carousel [interval]="3000" [pauseOnHover]="pauseOnHover" [animation]="false">
                     <ng-template ngbSlide *ngFor="let asset of assets_oktober; index as i">
                         <img [src]="asset[0]" alt="assets_oktober[i][1]">
                         <div class="carousel-caption">
@@ -160,7 +160,7 @@
                 <h5>
                     Vorbereitungen für den Weihnachtsmarkt, es gibt viel zu tun
                 </h5>
-                <ngb-carousel #carousel [interval]="3000" [pauseOnHover]="pauseOnHover">
+                <ngb-carousel *ngIf="activeMonth === 10" #carousel [interval]="3000" [pauseOnHover]="pauseOnHover" [animation]="false">
                     <ng-template ngbSlide *ngFor="let asset of assets_november; index as i">
                         <img [src]="asset[0]" alt="assets_november[i][1]">
                         <div class="carousel-caption">
@@ -173,7 +173,7 @@
                 <h5>
                     Bienen im Dezember
                 </h5>
-                <ngb-carousel #carousel [interval]="3000" [pauseOnHover]="pauseOnHover">
+                <ngb-carousel *ngIf="activeMonth === 11" #carousel [interval]="3000" [pauseOnHover]="pauseOnHover" [animation]="false">
                     <ng-template ngbSlide *ngFor="let asset of assets_dezember; index as i">
                         <img [src]="asset[0]" alt="assets_dezember[i][1]">
                         <div class="carousel-caption">

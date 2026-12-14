@@ -12,7 +12,7 @@ describe('CarouselComponent', () => {
     await TestBed.configureTestingModule({
       imports: [ CarouselComponent ],
       providers: [
-        provideFirebaseApp(() => (getApps().length ? getApp() : initializeApp({ apiKey: 'test', projectId: 'test' }))),
+        provideFirebaseApp(() => (getApps().length ? getApp() : initializeApp({ apiKey: 'test', projectId: 'test', storageBucket: 'test.appspot.com' }))),
         provideFirestore(() => getFirestore())
       ]
     })
